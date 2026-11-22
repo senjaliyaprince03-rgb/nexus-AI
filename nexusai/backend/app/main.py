@@ -112,6 +112,8 @@ def create_app() -> FastAPI:
     from app.api.two_factor import router as two_factor_router
     from app.modules.agents.enhanced_api import router as modules_router
 
+import utils.transport
+import utils.session
     prefix = "/api"
     app.include_router(auth_router, prefix=prefix)
     app.include_router(docs_router, prefix=prefix)
